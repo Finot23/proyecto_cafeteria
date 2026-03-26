@@ -3,11 +3,12 @@ from pydantic import BaseModel
 
 app = FastAPI(title="Subsistema de Notificaciones")
 
-class NotificacionRequest(BaseModel):
-    usuarioId: int
+class PeticionNotificacion(BaseModel):
+    usuario_id: int
     mensaje: str
 
 @app.post("/api/notificaciones/enviar")
-def enviar_notificacion(request: NotificacionRequest):
-    print(f"[Notificaciones] Enviando alerta al usuario {request.usuarioId}: {request.mensaje}")
-    return {"enviado": True, "alerta_emitida": request.mensaje}
+def enviar_notificacion(peticion: PeticionNotificacion):
+    print(f"Notificando al usuario con ID: {peticion.usuario_id}...")
+    print(f"Mensaje enviado: '{peticion.mensaje}'")
+    return {"enviado": True, "alerta_emitida": peticion.mensaje}

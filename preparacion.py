@@ -4,16 +4,18 @@ import time
 
 app = FastAPI(title="Subsistema de Preparación")
 
-class PreparacionRequest(BaseModel):
-    pedidoId: str
+class PeticionPreparacion(BaseModel):
+    pedido_id: str
     bebida: str
 
 @app.post("/api/preparacion/iniciar")
-def iniciar_preparacion(request: PreparacionRequest):
-    print(f"[Preparación] Orden recibida. Estado: En Preparación ({request.bebida})...")
-    time.sleep(2) # Simulamos el tiempo que tarda el barista
-    print(f"[Preparación] Bebida lista. Estado: Pedido Terminado.")
-    return {
-        "estado_inicial": "En Preparación",
-        "estado_final": "Pedido Terminado"
-    }
+def iniciar_preparacion(peticion: PeticionPreparacion):
+    print(f"Orden {peticion.pedido_id} recibida.")
+
+    time.sleep(2)
+    print(f"En preparación: {peticion.bebida}...")
+    
+    time.sleep(3)
+    
+    print(f"¡Listo! {peticion.bebida} terminada.")
+    return {"estado": "Pedido Terminado", "bebida": peticion.bebida}
